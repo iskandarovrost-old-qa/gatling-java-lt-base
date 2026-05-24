@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Существующий аппендер (вывод в консоль) -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%-5level] %logger{15} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Включает логирование ВСЕХ неудачных HTTP-запросов -->
+    <logger name="io.gatling.http.engine.response" level="DEBUG" />
+
+    <!-- Включает логирование ВООБЩЕ ВСЕХ HTTP-запросов и ответов (очень подробно) -->
+    <!-- <logger name="io.gatling.http.engine.response" level="TRACE" /> -->
+
+    <!-- Корневой уровень логирования (поставьте DEBUG вместо WARN для максимума информации) -->
+    <root level="WARN">
+        <appender-ref ref="CONSOLE" />
+    </root>
+
+</configuration>
