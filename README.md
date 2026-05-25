@@ -9,7 +9,7 @@ The mock of external authentication service might be started
 ###  The load-testing
 #### com.iskandarov.lt.ncode
 This is a simple framework to simplify simple load-testing by simple scenarios (User logs in, do some actions and logs out)
-Scenarios are presented as the SUT/Service have several methods.
+Scenarios are used(not just isolated method) as the SUT/Service have several methods.
 ##### Config class
 Helps to get environment variables and get properties if they are presented
 
