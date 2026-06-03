@@ -1,5 +1,6 @@
 package com.iskandarov.lt.ncode;
 
+import com.iskandarov.lt.commonLT.Profiles;
 import io.gatling.javaapi.core.Simulation;
 import io.gatling.javaapi.http.HttpProtocolBuilder;
 
@@ -10,20 +11,19 @@ public class NCodeLT extends Simulation {
     private static final HttpProtocolBuilder httpProtocol = http
             .baseUrl(Config.baseUrl)
             .acceptHeader("application/json")
-            .contentTypeHeader("application/x-www-form-urlencoded"); // Поменяйте на свой URL
+            .contentTypeHeader("application/x-www-form-urlencoded"); // specify the SUT URL
 
 
-    // Обязательный блок инициализации теста
+    // necessary
     {
         setUp(
                 Scenarios.loginActionForever("foreveraction").injectOpen(atOnceUsers(10)),
-
                 // we think the API is used to log in, do service single action and logout by some clients
                 Scenarios.loginActionLogout("singleaction").injectClosed(Profiles.stepProfile(10,10,10)
 
                 )
 
-        ).protocols(httpProtocol).maxDuration(200);
+        ).protocols(httpProtocol).maxDuration(Config.testDuration);
     }
 
 
