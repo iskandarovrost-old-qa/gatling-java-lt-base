@@ -17,6 +17,14 @@ Helps to get environment variables and get properties if they are presented
 The mock starts the service which responses by 200 on the following requests
 
 
+### Features
+#### DirectGraphiteSender 
+Helps to send custom metrics to (some another) Graphite
+
+#### Profiles
+Helps to specify load profile in a shorter format and reuse it
+
+
 ## Quickstart
 1) run `mvn gatling:test`
 2) do the needfulls

@@ -1,5 +1,6 @@
 package com.iskandarov.lt.asyncservice;
 
+import com.iskandarov.lt.commonLT.DirectGraphiteSender;
 import io.gatling.javaapi.core.ChainBuilder;
 
 import java.time.Duration;
@@ -35,7 +36,9 @@ class Utility {
                     long totalDurationMs = endTime - startTime;
                     long currentStatus = session.getInt("currentStatus");
 
-                    // TODO log
+                    //Directly send to graphite
+                    DirectGraphiteSender.sendMetricDirectly("gatling.async.wait_time", totalDurationMs);
+                    DirectGraphiteSender.sendMetricDirectly("gatling.async.final_status." + currentStatus, 1);
                    if (writeToConsole) {
                        System.out.printf("=== [GATLING INFO] Ended with code %1$s TIme: %2$s millis ===%n", currentStatus, totalDurationMs);
                    }
@@ -49,6 +52,6 @@ class Utility {
 
     static ChainBuilder pollingWithGroup(String pollingURL, long maxDurationSec, long periodMillis)
     {
-       return group("Async_Wait_(Time)").on(polling(pollingURL,maxDurationSec, periodMillis, false));
+       return group("Async_Wait_Time").on(polling(pollingURL,maxDurationSec, periodMillis, false));
     }
 }
